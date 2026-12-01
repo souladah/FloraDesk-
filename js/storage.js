@@ -1,7 +1,7 @@
 export function getPlants(){
     return JSON.parse(localStorage.getItem("plants"));
 }
-export function SetPlants(list){
+export function setPlants(list){
     return localStorage.setItem("plants",JSON.stringify(list));
 }
 
