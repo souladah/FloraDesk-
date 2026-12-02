@@ -1,6 +1,6 @@
 import { load } from "./plants.js";
 import { setAll, getAll } from "./crud.js";
-import { renderKPIs } from "./render.js";
+import { renderKPIs, renderList } from "./render.js";
 
 async function initInventory() {
   document.getElementById("loader").classList.remove("hidden");
@@ -10,6 +10,7 @@ async function initInventory() {
     const plants = await load();
     setAll(plants);
     renderKPIs(getAll());
+    renderList(getAll());
   } catch (e) {
     document.getElementById("error-text").textContent = e.message;
     document.getElementById("error-message").classList.remove("hidden");
