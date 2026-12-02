@@ -1,6 +1,7 @@
 import { load } from "./plants.js";
 import { setAll, getAll } from "./crud.js";
 import { renderKPIs, renderList } from "./render.js";
+import { validatePlant } from "./validation.js";
 
 async function initInventory() {
   document.getElementById("loader").classList.remove("hidden");
@@ -35,4 +36,30 @@ function openDialog() {
 document.getElementById("btn-ajouter").addEventListener("click", () => openDialog());
 document.getElementById("btn-cancel").addEventListener("click", () => dialog.close());
 document.getElementById("btn-retry").addEventListener("click", initInventory);
+
+form.addEventListener("submit", e => {
+  e.preventDefault();
+
+  const data = {
+    name: document.getElementById("plant-name").value.trim(),
+    scientificName: document.getElementById("plant-scientific").value.trim(),
+    category: document.getElementById("plant-category").value,
+    exposition: document.getElementById("plant-exposition").value,
+    quantity: document.getElementById("plant-quantity").value,
+    price: document.getElementById("plant-price").value,
+    image: document.getElementById("plant-image").value.trim(),
+  };
+
+  const errors = validatePlant(data);
+  const entries = Object.entries(errors);
+
+  if (entries.length) {
+    entries.forEach(([f, msg]) => {
+      const id = f === "scientificName" ? "scientific" : f;
+      document.getElementById("err-" + id).textContent = msg;
+    });
+    return;
+  }
+});
+
 initInventory();
