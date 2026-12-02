@@ -35,8 +35,8 @@ export function renderList(plants) {
       media.appendChild(img);
     } else {
       const ph = document.createElement("div");
-      ph.className = "flex items-center justify-center h-full text-5xl";
-      ph.textContent = "🌱";
+      ph.className = "flex items-center justify-center h-full text-gray-400 text-sm";
+      ph.textContent = "Pas d'image";
       media.appendChild(ph);
     }
 
@@ -56,11 +56,11 @@ export function renderList(plants) {
 
     const sci = document.createElement("p");
     sci.className = "text-xs italic text-gray-500";
-    sci.textContent = p.scientificName || "—";
+    sci.textContent = p.scientificName || "-";
 
     const meta = document.createElement("p");
     meta.className = "text-xs text-gray-600";
-    meta.textContent = p.category + " · " + p.exposition;
+    meta.textContent = p.category + " - " + p.exposition;
 
     const stats = document.createElement("div");
     stats.className = "flex justify-between text-sm pt-2 border-t border-gray-100";
@@ -75,10 +75,31 @@ export function renderList(plants) {
 
     stats.appendChild(stock);
     stats.appendChild(price);
+
+    const actions = document.createElement("div");
+    actions.className = "flex gap-2 pt-2";
+
+    const editBtn = document.createElement("button");
+    editBtn.dataset.action = "edit";
+    editBtn.dataset.id = p.id;
+    editBtn.className = "flex-1 p-2 border border-gray-300 rounded-lg text-sm hover:bg-gray-100 cursor-pointer";
+    editBtn.textContent = "Modifier";
+
+    const delBtn = document.createElement("button");
+    delBtn.dataset.action = "delete";
+    delBtn.dataset.id = p.id;
+    delBtn.className = "flex-1 p-2 border border-red-300 text-red-600 rounded-lg text-sm hover:bg-red-50 cursor-pointer";
+    delBtn.textContent = "Supprimer";
+
+    actions.appendChild(editBtn);
+    actions.appendChild(delBtn);
+
     body.appendChild(title);
     body.appendChild(sci);
     body.appendChild(meta);
     body.appendChild(stats);
+    body.appendChild(actions);
+
     card.appendChild(media);
     card.appendChild(body);
     list.appendChild(card);
