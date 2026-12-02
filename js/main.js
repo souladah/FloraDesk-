@@ -1,7 +1,12 @@
 import { load } from "./plants.js";
-import { setAll, getAll } from "./crud.js";
+import { setAll, getAll, findById, addPlant, updatePlant, deletePlant } from "./crud.js";
 import { renderKPIs, renderList } from "./render.js";
 import { validatePlant } from "./validation.js";
+
+function refresh() {
+  renderKPIs(getAll());
+  renderList(getAll());
+}
 
 async function initInventory() {
   document.getElementById("loader").classList.remove("hidden");
@@ -10,8 +15,7 @@ async function initInventory() {
   try {
     const plants = await load();
     setAll(plants);
-    renderKPIs(getAll());
-    renderList(getAll());
+    refresh();
   } catch (e) {
     document.getElementById("error-text").textContent = e.message;
     document.getElementById("error-message").classList.remove("hidden");
@@ -23,13 +27,27 @@ async function initInventory() {
 const dialog = document.getElementById("plant-dialog");
 const form = document.getElementById("plant-form");
 
-function openDialog() {
+function openDialog(plant = null) {
   form.reset();
   ["name", "scientific", "category", "exposition", "quantity", "price", "image"].forEach(f => {
     document.getElementById("err-" + f).textContent = "";
   });
-  document.getElementById("dialog-title").textContent = "Ajouter une plante";
-  document.getElementById("plant-id").value = "";
+
+  if (plant) {
+    document.getElementById("dialog-title").textContent = "Modifier une plante";
+    document.getElementById("plant-id").value = plant.id;
+    document.getElementById("plant-name").value = plant.name;
+    document.getElementById("plant-scientific").value = plant.scientificName || "";
+    document.getElementById("plant-category").value = plant.category;
+    document.getElementById("plant-exposition").value = plant.exposition;
+    document.getElementById("plant-quantity").value = plant.quantity;
+    document.getElementById("plant-price").value = plant.price;
+    document.getElementById("plant-image").value = plant.image || "";
+  } else {
+    document.getElementById("dialog-title").textContent = "Ajouter une plante";
+    document.getElementById("plant-id").value = "";
+  }
+
   dialog.showModal();
 }
 
@@ -59,6 +77,31 @@ form.addEventListener("submit", e => {
       document.getElementById("err-" + id).textContent = msg;
     });
     return;
+  }
+
+  const payload = { ...data, quantity: Number(data.quantity), price: Number(data.price) };
+  const id = document.getElementById("plant-id").value;
+
+  if (id) updatePlant(id, payload);
+  else addPlant(payload);
+
+  dialog.close();
+  refresh();
+});
+
+document.getElementById("liste-plantes").addEventListener("click", e => {
+  const btn = e.target.closest("button[data-action]");
+  if (!btn) return;
+
+  const id = btn.dataset.id;
+
+  if (btn.dataset.action === "edit") {
+    openDialog(findById(id));
+  } else if (btn.dataset.action === "delete") {
+    if (confirm("Supprimer cette plante ?")) {
+      deletePlant(id);
+      refresh();
+    }
   }
 });
 
