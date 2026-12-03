@@ -1,5 +1,5 @@
 export function renderKPIs(plants) {
-  const refs = plants.length;
+  const refs = plants.filter((p)=>Number(p.quantity>0)).length;
   const qte = plants.reduce((s, p) => s + Number(p.quantity), 0);
   const val = plants.reduce((s, p) => s + Number(p.quantity) * Number(p.price), 0);
   document.getElementById("kpi-reference").textContent = refs;
@@ -7,11 +7,18 @@ export function renderKPIs(plants) {
   document.getElementById("kpi-valeur").textContent = val.toFixed(2) + " DH";
 }
 
-export function renderList(plants) {
+export function renderList(plants, total) {
   const list = document.getElementById("liste-plantes");
   const empty = document.getElementById("empty-state");
   list.innerHTML = "";
   if (!plants.length) {
+    if (total === 0) {
+      document.getElementById("empty-title").textContent = "L'inventaire est vide";
+      document.getElementById("empty-text").textContent = "Ajoutez votre première plante avec le bouton « + Ajouter une plante ».";
+    } else {
+      document.getElementById("empty-title").textContent = "Aucun résultat";
+      document.getElementById("empty-text").textContent = "Aucune plante ne correspond à votre recherche.";
+    }
     empty.classList.remove("hidden");
     return;
   }
@@ -36,7 +43,7 @@ export function renderList(plants) {
     } else {
       const ph = document.createElement("div");
       ph.className = "flex items-center justify-center h-full text-gray-400 text-sm";
-      ph.textContent = "Pas d'image";
+      ph.textContent = "🌱 Pas d'image";
       media.appendChild(ph);
     }
 

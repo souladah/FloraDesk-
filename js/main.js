@@ -2,11 +2,22 @@ import { load } from "./plants.js";
 import { setAll, getAll, findById, addPlant, updatePlant, deletePlant } from "./crud.js";
 import { renderKPIs, renderList } from "./render.js";
 import { validatePlant } from "./validation.js";
+import { applyFilters } from "./filters.js";
+
+const searchInput = document.getElementById("recherche-plante");
+const categorySelect = document.getElementById("filtre-categorie");
+const sortSelect = document.getElementById("tri-inventaire");
 
 function refresh() {
-  renderKPIs(getAll());
-  renderList(getAll());
+  const all = getAll();
+  const shown = applyFilters(all, searchInput.value, categorySelect.value, sortSelect.value);
+  renderKPIs(all);
+  renderList(shown, all.length);
 }
+
+searchInput.addEventListener("input", refresh);
+categorySelect.addEventListener("change", refresh);
+sortSelect.addEventListener("change", refresh);
 
 async function initInventory() {
   document.getElementById("loader").classList.remove("hidden");
