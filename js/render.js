@@ -1,5 +1,14 @@
 export function renderKPIs(plants) {
-  const refs = plants.filter((p)=>Number(p.quantity>0)).length;
+   const inStock = plants.filter(p => Number(p.quantity) > 0);
+
+  const categories = [];
+  for (let i = 0; i < inStock.length; i++) {
+    if (categories.indexOf(inStock[i].category) === -1) {
+      categories.push(inStock[i].category);
+    }
+  }
+
+  const refs = categories.length;
   const qte = plants.reduce((s, p) => s + Number(p.quantity), 0);
   const val = plants.reduce((s, p) => s + Number(p.quantity) * Number(p.price), 0);
   document.getElementById("kpi-reference").textContent = refs;
