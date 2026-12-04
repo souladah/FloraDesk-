@@ -121,3 +121,27 @@ export function renderList(plants, total) {
     list.appendChild(card);
   }
 }
+
+export function showWeatherLoading() {
+  document.getElementById("meteo-loader").classList.remove("hidden");
+  document.getElementById("meteo-error").classList.add("hidden");
+  document.getElementById("meteo-result").textContent = "";
+}
+
+export function showWeatherError(message) {
+  document.getElementById("meteo-loader").classList.add("hidden");
+  document.getElementById("meteo-result").textContent = "";
+  document.getElementById("meteo-error").textContent = message;
+  document.getElementById("meteo-error").classList.remove("hidden");
+}
+
+export function showWeatherResult(w) {
+  document.getElementById("meteo-loader").classList.add("hidden");
+  document.getElementById("meteo-error").classList.add("hidden");
+  document.getElementById("meteo-result").textContent =
+    "Ville : " + w.city + "\n" +
+    "Température : " + w.temperature + " °C (" + w.label + ")\n" +
+    "Vent : " + w.wind + " km/h\n" +
+    "Précipitations : " + w.precipitation + " mm (risque de pluie : " + w.rainProbability + " %)\n" +
+    "Conseil : " + w.advice;
+}
