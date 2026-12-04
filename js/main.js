@@ -87,11 +87,14 @@ form.addEventListener("submit", e => {
   const errors = validatePlant(data);
   const entries = Object.entries(errors);
 
-  if (entries.length) {
+    if (entries.length) {
     entries.forEach(([f, msg]) => {
       const id = f === "scientificName" ? "scientific" : f;
       document.getElementById("err-" + id).textContent = msg;
+      document.getElementById("plant-" + id).setAttribute("aria-invalid", "true");
     });
+    const firstField = entries[0][0] === "scientificName" ? "scientific" : entries[0][0];
+    document.getElementById("plant-" + firstField).focus();
     return;
   }
 
@@ -114,7 +117,8 @@ document.getElementById("liste-plantes").addEventListener("click", e => {
   if (btn.dataset.action === "edit") {
     openDialog(findById(id));
   } else if (btn.dataset.action === "delete") {
-    if (confirm("Supprimer cette plante ?")) {
+    const plant = findById(id);
+    if (confirm("Supprimer « " + plant.name + " » ?")) {
       deletePlant(id);
       refresh();
     }
