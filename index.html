@@ -35,9 +35,21 @@
                         type="text"
                         name="ville-recherche"
                         id="ville-recherche"
-                        placeholder="Ex : Safi, Paris, Tokyo"
+                        list="villes-maroc"
+                        placeholder="Ex : Safi, Meknès, Agadir"
                         class="p-2.5 bg-gray-50 border border-gray-300 rounded-lg text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-green-500"
                     >
+
+                    <datalist id="villes-maroc">
+                        <option value="Rabat">
+                        <option value="Youssoufia">
+                        <option value="Nador">
+                        <option value="Safi">
+                        <option value="Casablanca">
+                        <option value="Agadir">
+                        <option value="Marrakech">
+                        <option value="Meknès">
+                    </datalist>
                 </div>
 
                 <button
@@ -58,8 +70,7 @@
 
                 <p id="meteo-error" role="alert" class="hidden p-3 bg-red-50 text-red-700 rounded-lg"></p>
 
-                <p id="meteo-result" class="text-gray-600"></p>
-
+                <p id="meteo-result" class="text-gray-600 whitespace-pre-line"></p>
             </div>
 
         </section>
