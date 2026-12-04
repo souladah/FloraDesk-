@@ -126,3 +126,33 @@ document.getElementById("liste-plantes").addEventListener("click", e => {
 });
 
 initInventory();
+
+const cityInput = document.getElementById("ville-recherche");
+
+async function loadWeather(city) {
+  if (city === "") {
+    showWeatherError("Veuillez saisir une ville.");
+    return;
+  }
+  showWeatherLoading();
+  try {
+    const weather = await fetchWeather(city);
+    showWeatherResult(weather);
+    setCity(weather.city);
+    cityInput.value = weather.city;
+  } catch (error) {
+    showWeatherError(error.message);
+  }
+}
+
+document.getElementById("btn-meteo").addEventListener("click", () => {
+  loadWeather(cityInput.value.trim());
+});
+
+cityInput.addEventListener("keydown", e => {
+  if (e.key === "Enter") loadWeather(cityInput.value.trim());
+});
+
+const firstCity = getCity() || "Rabat";
+cityInput.value = firstCity;
+loadWeather(firstCity);
