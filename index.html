@@ -11,23 +11,23 @@
     <script type="module" src="js/main.js"></script>
 </head>
 
-<body class="bg-gray-50 text-gray-800 min-h-screen flex flex-col">
+<body class="flex min-h-screen flex-col bg-slate-50 text-slate-800 antialiased">
 
-    <header class="bg-green-600 text-center px-4 py-6 shadow-sm">
-        <h1 class="font-extrabold text-2xl text-white tracking-tight">FloraDesk</h1>
-        <p class="text-green-100 text-sm mt-1">Gestion de l'inventaire de la pépinière</p>
+    <header class="border-b border-green-100 bg-white px-4 py-5 text-center shadow-sm sm:py-7">
+        <h1 class="text-2xl font-extrabold tracking-tight text-green-800 sm:text-3xl">FloraDesk</h1>
+        <p class="mt-1 text-sm text-slate-600">Gestion de l'inventaire de la pépinière</p>
     </header>
 
-    <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-6">
+    <main class="mx-auto w-full max-w-6xl flex-1 space-y-5 px-4 py-5 sm:space-y-6 sm:px-6 sm:py-8">
 
-        <section class="p-6 bg-white border border-gray-200 rounded-xl shadow-sm">
+        <section class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
 
-            <h2 class="font-bold text-xl text-gray-800 mb-3">Météo de la pépinière</h2>
+            <h2 class="mb-4 text-lg font-bold text-slate-900 sm:text-xl">Météo de la pépinière</h2>
 
-            <div class="flex flex-col sm:flex-row sm:items-end gap-3">
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-end">
 
                 <div class="flex-1 flex flex-col gap-1">
-                    <label for="ville-recherche" class="text-sm font-medium text-gray-700">
+                    <label for="ville-recherche" class="text-sm font-medium text-slate-700">
                         Choisir une ville
                     </label>
 
@@ -37,7 +37,7 @@
                         id="ville-recherche"
                         list="villes-maroc"
                         placeholder="Ex : Safi, Meknès, Agadir"
-                        class="p-2.5 bg-gray-50 border border-gray-300 rounded-lg text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-green-500"
+                        class="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-600"
                     >
 
                     <datalist id="villes-maroc">
@@ -55,66 +55,66 @@
                 <button
                     type="button"
                     id="btn-meteo"
-                    class="px-5 py-2.5 bg-green-600 hover:bg-green-700 text-white font-medium text-sm rounded-lg transition-colors cursor-pointer"
+                    class="w-full rounded-lg bg-green-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-green-800 focus:outline-none focus:ring-2 focus:ring-green-600 focus:ring-offset-2 sm:w-auto"
                 >
                     Voir la météo
                 </button>
 
             </div>
 
-            <div class="mt-3 text-sm" aria-live="polite">
+            <div class="mt-4 text-sm" aria-live="polite">
 
-                <p id="meteo-loader" class="hidden text-gray-500">
+                <p id="meteo-loader" class="hidden text-slate-600">
                     Chargement de la météo…
                 </p>
 
-                <p id="meteo-error" role="alert" class="hidden p-3 bg-red-50 text-red-700 rounded-lg"></p>
+                <p id="meteo-error" role="alert" class="hidden rounded-lg border border-red-200 bg-red-50 p-3 text-red-800"></p>
 
-                <p id="meteo-result" class="text-gray-600 whitespace-pre-line"></p>
+                <p id="meteo-result" class="whitespace-pre-line text-slate-700"></p>
             </div>
 
         </section>
 
-        <section aria-labelledby="kpi-title" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <section aria-labelledby="kpi-title" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 sm:gap-4">
             <h2 id="kpi-title" class="sr-only">Indicateurs clés</h2>
-            <div class="p-5 bg-white border border-gray-200 rounded-xl shadow-sm">
-                <p class="text-sm font-medium text-gray-500">Références</p>
-                <p id="kpi-reference" class="text-3xl font-extrabold text-gray-900 mt-1">0</p>
+            <div class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+                <p class="text-sm font-medium text-slate-500">Références</p>
+                <p id="kpi-reference" class="mt-1 text-3xl font-extrabold text-slate-900">0</p>
             </div>
 
-            <div class="p-5 bg-white border border-gray-200 rounded-xl shadow-sm">
-                <p class="text-sm font-medium text-gray-500">Quantité totale</p>
-                <p id="kpi-quantite" class="text-3xl font-extrabold text-green-600 mt-1">0</p>
+            <div class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+                <p class="text-sm font-medium text-slate-500">Quantité totale</p>
+                <p id="kpi-quantite" class="mt-1 text-3xl font-extrabold text-green-700">0</p>
             </div>
 
-            <div class="p-5 bg-white border border-gray-200 rounded-xl shadow-sm">
-                <p class="text-sm font-medium text-gray-500">Valeur du stock</p>
-                <p id="kpi-valeur" class="text-3xl font-extrabold text-gray-900 mt-1">0 DH</p>
+            <div class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+                <p class="text-sm font-medium text-slate-500">Valeur du stock</p>
+                <p id="kpi-valeur" class="mt-1 text-3xl font-extrabold text-slate-900">0 DH</p>
             </div>
 
         </section>
 
-        <section class="p-6 bg-white border border-gray-200 rounded-xl shadow-sm space-y-4">
+        <section class="space-y-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
 
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
 
-                <h2 class="font-bold text-xl text-gray-800">Inventaire</h2>
+                <h2 class="text-lg font-bold text-slate-900 sm:text-xl">Inventaire</h2>
 
                 <button
                     type="button"
                     id="btn-ajouter"
-                    class="px-4 py-2.5 bg-green-600 hover:bg-green-700 text-white font-semibold text-sm rounded-lg transition-colors cursor-pointer"
+                    class="w-full rounded-lg bg-green-700 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-green-800 focus:outline-none focus:ring-2 focus:ring-green-600 focus:ring-offset-2 sm:w-auto"
                 >
                     + Ajouter une plante
                 </button>
 
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+            <div class="grid grid-cols-1 gap-4 pt-2 md:grid-cols-3">
 
                 <div class="flex flex-col gap-1">
 
-                    <label for="recherche-plante" class="text-sm font-medium text-gray-700">
+                    <label for="recherche-plante" class="text-sm font-medium text-slate-700">
                         Recherche (nom commun ou scientifique)
                     </label>
 
@@ -122,20 +122,20 @@
                         type="search"
                         id="recherche-plante"
                         placeholder="Ex : menthe, Mentha spicata"
-                        class="p-2.5 bg-gray-50 border border-gray-300 rounded-lg text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-green-500"
+                        class="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-600"
                     >
 
                 </div>
 
                 <div class="flex flex-col gap-1">
 
-                    <label for="filtre-categorie" class="text-sm font-medium text-gray-700">
+                    <label for="filtre-categorie" class="text-sm font-medium text-slate-700">
                         Catégorie
                     </label>
 
                     <select
                         id="filtre-categorie"
-                        class="p-2.5 bg-gray-50 border border-gray-300 rounded-lg text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-green-500"
+                        class="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-600"
                     >
                         <option value="">Toutes les catégories</option>
                         <option value="Aromatique">Aromatique</option>
@@ -149,13 +149,13 @@
 
                 <div class="flex flex-col gap-1">
 
-                    <label for="tri-inventaire" class="text-sm font-medium text-gray-700">
+                    <label for="tri-inventaire" class="text-sm font-medium text-slate-700">
                         Trier par
                     </label>
 
                     <select
                         id="tri-inventaire"
-                        class="p-2.5 bg-gray-50 border border-gray-300 rounded-lg text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-green-500"
+                        class="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-600"
                     >
                         <option value="name-asc">Nom (A-Z)</option>
                         <option value="name-desc">Nom (Z-A)</option>
@@ -171,11 +171,11 @@
 
             <section aria-label="État de l'inventaire" class="space-y-3">
 
-                <p id="loader" class="hidden text-center text-gray-500 py-8">
+                <p id="loader" class="hidden py-8 text-center text-slate-600">
                     Chargement de l'inventaire…
                 </p>
 
-                <div id="error-message" role="alert" class="hidden p-4 bg-red-50 border border-red-200 text-red-700 rounded-xl">
+                <div id="error-message" role="alert" class="hidden rounded-xl border border-red-200 bg-red-50 p-4 text-red-800">
 
                     <p id="error-text">Impossible de charger l'inventaire.</p>
 
@@ -189,13 +189,13 @@
 
                 </div>
 
-                <div id="empty-state" class="hidden text-center py-12 bg-white border border-dashed border-gray-300 rounded-xl">
+                <div id="empty-state" class="hidden rounded-xl border border-dashed border-slate-300 bg-slate-50 py-10 text-center sm:py-12">
 
-                    <p id="empty-title" class="text-lg font-semibold text-gray-800">
+                    <p id="empty-title" class="text-lg font-semibold text-slate-900">
                         Aucune plante à afficher
                     </p>
 
-                    <p id="empty-text" class="text-sm text-gray-500 mt-1">
+                    <p id="empty-text" class="mt-1 text-sm text-slate-600">
                         Modifiez votre recherche ou ajoutez une plante.
                     </p>
 
@@ -209,7 +209,7 @@
             id="liste-plantes"
             aria-label="Liste des plantes"
             aria-live="polite"
-            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
+            class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3"
         ></section>
 
     </main>
@@ -217,12 +217,12 @@
     <dialog
         id="plant-dialog"
         aria-labelledby="dialog-title"
-        class="m-auto w-[calc(100%-2rem)] max-w-lg rounded-xl p-0 backdrop:bg-black/50"
+        class="m-auto max-h-[90vh] w-[calc(100%-1rem)] max-w-lg overflow-y-auto rounded-xl p-0 backdrop:bg-slate-950/40 sm:w-[calc(100%-2rem)]"
     >
 
-        <form id="plant-form" novalidate class="p-6 space-y-3">
+        <form id="plant-form" novalidate class="space-y-3 p-4 sm:p-6">
 
-            <h2 id="dialog-title" class="font-bold text-xl text-gray-800">
+            <h2 id="dialog-title" class="text-xl font-bold text-slate-900">
                 Ajouter une plante
             </h2>
 
@@ -264,7 +264,7 @@
 
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
 
                 <div class="flex flex-col gap-1">
 
@@ -315,7 +315,7 @@
 
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
 
                 <div class="flex flex-col gap-1">
 
@@ -400,11 +400,11 @@
 
     </dialog>
 
-    <footer class="bg-gray-800 text-gray-300 text-center py-4 mt-10">
+    <footer class="mt-8 border-t border-slate-200 bg-white px-4 py-5 text-center text-slate-600">
 
-        <h2 class="font-bold text-white text-base">FloraDesk</h2>
+        <h2 class="text-base font-bold text-green-800">FloraDesk</h2>
 
-        <p class="text-xs text-gray-400 mt-1">
+        <p class="mt-1 text-xs text-slate-500">
             © 2026 FloraDesk — Gestion de pépinière
         </p>
 
