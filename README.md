@@ -18,7 +18,7 @@ Indicateurs calculés dynamiquement avec `filter` et `reduce` :
 
 ### Météo de la pépinière
 - Choix d'une ville dans la liste (Rabat, Youssoufia, Nador, Safi, Casablanca, Agadir, Marrakech, Meknès…) ou saisie libre.
-- Données : température, vent, précipitations, risque de pluie et **conseil d'entretien** (gel, forte chaleur, vent fort, pluie, conditions normales).
+- Données : température, vent, cumul journalier des précipitations et **conseil d'entretien** (gel, forte chaleur, vent fort, pluie, conditions normales).
 - États gérés : **loader**, message d'erreur clair (réseau coupé, service indisponible, ville introuvable) via `try / catch`.
 - API utilisée : [Open-Meteo](https://open-meteo.com/) (gratuite, sans clé API) — géocodage + prévisions.
 

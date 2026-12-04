@@ -139,9 +139,10 @@ export function showWeatherResult(w) {
   document.getElementById("meteo-loader").classList.add("hidden");
   document.getElementById("meteo-error").classList.add("hidden");
   document.getElementById("meteo-result").textContent =
-    "Ville : " + w.city + "\n" +
-    "Température : " + w.temperature + " °C (" + w.label + ")\n" +
+    "Ville : " + w.city + (w.country ? " (" + w.country + ")" : "") + "\n" +
+    "Température : " + w.temperature + " °C\n" +
     "Vent : " + w.wind + " km/h\n" +
-    "Précipitations : " + w.precipitation + " mm (risque de pluie : " + w.rainProbability + " %)\n" +
+    "Précipitations aujourd'hui : " + w.precipitation + " mm\n" +
+    "Probabilité de pluie : " + w.probability + " %\n" +
     "Conseil : " + w.advice;
 }
