@@ -32,6 +32,7 @@ export function addPlant(data) {
 
 export function updatePlant(id, data) {
   const plant = findById(id);
+  if (!plant) return;
   plant.name = data.name;
   plant.scientificName = data.scientificName;
   plant.category = data.category;

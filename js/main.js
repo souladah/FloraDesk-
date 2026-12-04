@@ -120,7 +120,7 @@ document.getElementById("liste-plantes").addEventListener("click", e => {
     openDialog(findById(id));
   } else if (btn.dataset.action === "delete") {
     const plant = findById(id);
-    if (confirm("Supprimer « " + plant.name + " » ?")) {
+    if (plant && confirm("Supprimer « " + plant.name + " » ?")) {
       deletePlant(id);
       refresh();
     }
