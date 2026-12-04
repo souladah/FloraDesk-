@@ -1,8 +1,10 @@
 import { load } from "./plants.js";
 import { setAll, getAll, findById, addPlant, updatePlant, deletePlant } from "./crud.js";
-import { renderKPIs, renderList } from "./render.js";
+import { renderKPIs, renderList, showWeatherLoading, showWeatherResult, showWeatherError } from "./render.js";
 import { validatePlant } from "./validation.js";
 import { applyFilters } from "./filters.js";
+import { fetchWeather } from "./weather.js";
+import { getCity, setCity } from "./storage.js";
 
 const searchInput = document.getElementById("recherche-plante");
 const categorySelect = document.getElementById("filtre-categorie");
