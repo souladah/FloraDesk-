@@ -38,11 +38,16 @@ async function initInventory() {
 const dialog = document.getElementById("plant-dialog");
 const form = document.getElementById("plant-form");
 
-function openDialog(plant = null) {
-  form.reset();
+function clearErrors() {
   ["name", "scientific", "category", "exposition", "quantity", "price", "image"].forEach(f => {
     document.getElementById("err-" + f).textContent = "";
+    document.getElementById("plant-" + f).removeAttribute("aria-invalid");
   });
+}
+
+function openDialog(plant = null) {
+  form.reset();
+  clearErrors();
 
   if (plant) {
     document.getElementById("dialog-title").textContent = "Modifier une plante";
@@ -68,7 +73,7 @@ document.getElementById("btn-retry").addEventListener("click", initInventory);
 
 form.addEventListener("submit", e => {
   e.preventDefault();
-
+  clearErrors();
   const data = {
     name: document.getElementById("plant-name").value.trim(),
     scientificName: document.getElementById("plant-scientific").value.trim(),
