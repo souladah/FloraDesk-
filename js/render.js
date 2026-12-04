@@ -100,13 +100,13 @@ export function renderList(plants, total) {
     editBtn.dataset.id = p.id;
     editBtn.className = "flex-1 p-2 border border-gray-300 rounded-lg text-sm hover:bg-gray-100 cursor-pointer";
     editBtn.textContent = "Modifier";
-
+    editBtn.setAttribute("aria-label", "Modifier " + p.name);
     const delBtn = document.createElement("button");
     delBtn.dataset.action = "delete";
     delBtn.dataset.id = p.id;
     delBtn.className = "flex-1 p-2 border border-red-300 text-red-600 rounded-lg text-sm hover:bg-red-50 cursor-pointer";
     delBtn.textContent = "Supprimer";
-
+    delBtn.setAttribute("aria-label", "Supprimer " + p.name);
     actions.appendChild(editBtn);
     actions.appendChild(delBtn);
 
