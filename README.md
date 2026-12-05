@@ -4,6 +4,8 @@ FloraDesk est une application web de gestion d'inventaire pour pépinière. Elle
 
 **Application en ligne :** [souladah.github.io/FloraDesk-](https://souladah.github.io/FloraDesk-/)
 
+**Dépôt GitHub public :** [souladah/FloraDesk-](https://github.com/souladah/FloraDesk-)
+
 ## Fonctionnalités
 
 ### Inventaire
@@ -30,6 +32,20 @@ Les données météo proviennent des API de géocodage et de prévisions d'[Open
 ### Persistance des données
 
 Au premier chargement, l'inventaire est lu depuis `data/plants.json`. Les changements apportés à l'inventaire et la dernière ville consultée sont ensuite conservés dans le `localStorage` du navigateur.
+
+## Captures d’écran
+
+### Tableau de bord et météo
+
+![Tableau de bord FloraDesk avec la météo et les indicateurs du stock](screenshots/dashboard-meteo.png)
+
+### Inventaire avec des plantes
+
+![Inventaire FloraDesk avec recherche, filtres et cartes de plantes](screenshots/inventaire.png)
+
+### Inventaire vide
+
+![État vide de l’inventaire FloraDesk](screenshots/inventaire-vide.png)
 
 ## Technologies
 
