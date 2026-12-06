@@ -7,6 +7,8 @@ export function renderKPIs(plants) {
       categories.push(inStock[i].category);
     }
   }
+
+  const nbrplantes=plants.length;
   const refs = categories.length;
   const qte = plants.reduce((s, p) => s + Number(p.quantity), 0);
   const val = plants.reduce((s, p) => s + Number(p.quantity) * Number(p.price), 0);

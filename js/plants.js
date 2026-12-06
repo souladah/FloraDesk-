@@ -11,10 +11,6 @@ export async function load(){
      setPlants(data.plants);
      return data.plants;
    } catch (error) {
-     console.error(error);
-     if (error instanceof TypeError) {
-       throw new Error("Erreur reseau : impossible de charger l'inventaire.");
-     }
-     throw error;
+       throw new Error("Impossible de charger l'inventaire.");  
    }
 }
