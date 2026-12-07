@@ -54,7 +54,7 @@ export async function fetchWeather(city) {
 
     const data = await weatherResponse.json();
 
-     console.log(data);
+    console.log(data);
     const temperature = data.current.temperature_2m;
     const wind = data.current.wind_speed_10m;
 

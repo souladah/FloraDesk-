@@ -8,7 +8,6 @@ export function renderKPIs(plants) {
     }
   }
 
-  const nbrplantes=plants.length;
   const refs = categories.length;
   const qte = plants.reduce((s, p) => s + Number(p.quantity), 0);
   const val = plants.reduce((s, p) => s + Number(p.quantity) * Number(p.price), 0);
@@ -21,15 +20,15 @@ export function renderList(plants, total) {
   const list = document.getElementById("liste-plantes");
   const empty = document.getElementById("etat");
   list.innerHTML = "";
-  if (!plants.length) {
+  if (!plants.length) {// si plants falsy 0 null undefined
     if (total === 0) {
-      document.getElementById("etat-titre").textContent = "L'inventaire est vide";
+      document.getElementById("etat-titre").textContent = "L'inventaire est vide(Aucune plante)";
       document.getElementById("etat-texte").textContent = "Ajoutez votre première plante avec le bouton « + Ajouter une plante ».";
     } else {
-      document.getElementById("etat-titre").textContent = "Aucun résultat";
+      document.getElementById("etat-titre").textContent = "Aucun résultat(recherche fausse)";
       document.getElementById("etat-texte").textContent = "Aucune plante ne correspond à votre recherche.";
     }
-    document.getElementById("btn-retry").classList.add("hidden");
+    document.getElementById("btn-retry").classList.add("hidden");// on eleve le button qui sert a retry le fetching data car onest dans le cas de plant==0
     empty.classList.remove("hidden");
     return;
   }
@@ -126,27 +125,3 @@ export function renderList(plants, total) {
   }
 }
 
-export function showWeather(state, data) {
-  const box = document.getElementById("meteo-status");
-
-  if (state === "loading") {
-    box.className = "mt-3 text-gray-600";
-    box.textContent = "Chargement de la météo...";
-  }
-
-  if (state === "error") {
-    box.className = "mt-3 text-red-700";
-    box.textContent = data;
-  }
-
-  if (state === "result") {
-    box.className = "mt-3 whitespace-pre-line";
-    box.textContent =
-      "Ville : " + data.city + (data.country ? " (" + data.country + ")" : "") + "\n" +
-      "Température : " + data.temperature + " °C\n" +
-      "Vent : " + data.wind + " km/h\n" +
-      "Précipitations aujourd'hui : " + data.precipitation + " mm\n" +
-      "Probabilité de pluie : " + data.probability + " %\n" +
-      "Conseil : " + data.advice;
-  }
-}

@@ -1,6 +1,6 @@
 import { load } from "./plants.js";
 import { setAll, getAll, findById, addPlant, updatePlant, deletePlant } from "./crud.js";
-import { renderKPIs, renderList, showWeather } from "./render.js";
+import { renderKPIs, renderList } from "./render.js";
 import { applyFilters } from "./filters.js";
 import { validatePlant } from "./validation.js";
 import { fetchWeather } from "./weather.js";
@@ -63,8 +63,10 @@ function showErrors(errors) {
 }
 
 function openPlantDialog(plant) {
+
   form.reset();
   showErrors({});
+  
 
   if (plant) {
     editingId = plant.id;
@@ -76,9 +78,9 @@ function openPlantDialog(plant) {
     quantityInput.value = plant.quantity;
     priceInput.value = plant.price;
     imageInput.value = plant.image || "";
-  } else {
-    editingId = "";
-    dialogTitle.textContent = "Ajouter une plante";
+  }else{
+       editingId = "";
+       dialogTitle.textContent = "Ajouter une plante";
   }
 
   dialog.showModal();
@@ -87,10 +89,15 @@ function openPlantDialog(plant) {
 searchInput.addEventListener("input", refresh);
 categorySelect.addEventListener("change", refresh);
 sortSelect.addEventListener("change", refresh);
+
 document.getElementById("btn-retry").addEventListener("click", initInventory);
 
 document.getElementById("btn-ajouter").addEventListener("click", function () {
   openPlantDialog(null);
+});
+
+document.getElementById("btn-cancel").addEventListener("click", function () {
+  dialog.close();
 });
 
 form.addEventListener("submit", function (e) {
@@ -101,20 +108,14 @@ form.addEventListener("submit", function (e) {
     scientificName: scientificInput.value.trim(),
     category: categoryInput.value,
     exposition: expositionInput.value,
-    quantity: quantityInput.value,
-    price: priceInput.value,
+    quantity: Number(quantityInput.value),
+    price: Number(priceInput.value),
     image: imageInput.value.trim()
   };
 
   const errors = validatePlant(data);
   showErrors(errors);
-
-  if (Object.keys(errors).length > 0) {
-    return;
-  }
-
-  data.quantity = Number(data.quantity);
-  data.price = Number(data.price);
+  if (Object.keys(errors).length > 0) return;
 
   if (editingId === "") {
     addPlant(data);
@@ -126,44 +127,48 @@ form.addEventListener("submit", function (e) {
   refresh();
 });
 
-document.getElementById("btn-cancel").addEventListener("click", function () {
-  dialog.close();
-});
-
 document.getElementById("liste-plantes").addEventListener("click", function (e) {
   const btn = e.target.closest("button[data-action]");
-  if (!btn) {
-    return;
-  }
-  const action = btn.dataset.action;
-  const id = btn.dataset.id;
+  if (!btn) return;
 
-  if (action === "edit") {
-    openPlantDialog(findById(id));
+  if (btn.dataset.action === "edit") {
+    openPlantDialog(findById(btn.dataset.id));
   }
 
-  if (action === "delete") {
-    if (confirm("Supprimer cette plante ?")) {
-      deletePlant(id);
-      refresh();
-    }
+  if (btn.dataset.action === "delete" && confirm("Supprimer cette plante ?")) {
+    deletePlant(btn.dataset.id);
+    refresh();
   }
 });
 
-initInventory();
-
 async function loadWeather(city) {
+  const box = document.getElementById("meteo-status");
+
   if (city === "") {
-    showWeather("error", "Veuillez saisir une ville.");
+    box.className = "mt-3 text-red-700";
+    box.textContent = "Veuillez saisir une ville.";
     return;
   }
-  showWeather("loading");
+
+  box.className = "mt-3 text-gray-600";
+  box.textContent = "Chargement de la météo...";
+
   try {
-    const weather = await fetchWeather(city);
-    showWeather("result", weather);
-    setCity(weather.city);
+    const data = await fetchWeather(city);
+
+    box.className = "mt-3 whitespace-pre-line";
+    box.textContent =
+      "Ville : " + data.city + (data.country ? " (" + data.country + ")" : "") + "\n" +
+      "Température : " + data.temperature + " °C\n" +
+      "Vent : " + data.wind + " km/h\n" +
+      "Précipitations aujourd'hui : " + data.precipitation + " mm\n" +
+      "Probabilité de pluie : " + data.probability + " %\n" +
+      "Conseil : " + data.advice;
+
+    setCity(data.city);
   } catch (error) {
-    showWeather("error", error.message);
+    box.className = "mt-3 text-red-700";
+    box.textContent = error.message;
   }
 }
 
@@ -172,6 +177,6 @@ document.getElementById("meteo-form").addEventListener("submit", function (e) {
   loadWeather(cityInput.value.trim());
 });
 
-const firstCity = getCity() || "Rabat";
-cityInput.value = firstCity;
-loadWeather(firstCity);
+initInventory();
+cityInput.value = getCity() || "Safi";
+loadWeather(cityInput.value.trim());
