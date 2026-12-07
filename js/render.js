@@ -19,16 +19,17 @@ export function renderKPIs(plants) {
 
 export function renderList(plants, total) {
   const list = document.getElementById("liste-plantes");
-  const empty = document.getElementById("empty-state");
+  const empty = document.getElementById("etat");
   list.innerHTML = "";
   if (!plants.length) {
     if (total === 0) {
-      document.getElementById("empty-title").textContent = "L'inventaire est vide";
-      document.getElementById("empty-text").textContent = "Ajoutez votre première plante avec le bouton « + Ajouter une plante ».";
+      document.getElementById("etat-titre").textContent = "L'inventaire est vide";
+      document.getElementById("etat-texte").textContent = "Ajoutez votre première plante avec le bouton « + Ajouter une plante ».";
     } else {
-      document.getElementById("empty-title").textContent = "Aucun résultat";
-      document.getElementById("empty-text").textContent = "Aucune plante ne correspond à votre recherche.";
+      document.getElementById("etat-titre").textContent = "Aucun résultat";
+      document.getElementById("etat-texte").textContent = "Aucune plante ne correspond à votre recherche.";
     }
+    document.getElementById("btn-retry").classList.add("hidden");
     empty.classList.remove("hidden");
     return;
   }
@@ -83,10 +84,12 @@ export function renderList(plants, total) {
     stats.className = "flex justify-between text-sm pt-2 border-t border-gray-100";
 
     const stock = document.createElement("span");
+    stock.classList.add("stock");
     stock.className = low ? "text-red-600 font-bold" : "";
     stock.textContent = "Stock : " + p.quantity;
 
     const price = document.createElement("span");
+    price.classList.add("price");
     price.className = "text-green-700 font-bold";
     price.textContent = Number(p.price).toFixed(2) + " DH";
 
@@ -99,13 +102,13 @@ export function renderList(plants, total) {
     const editBtn = document.createElement("button");
     editBtn.dataset.action = "edit";
     editBtn.dataset.id = p.id;
-    editBtn.className = "flex-1 p-2 border border-gray-300 rounded-lg text-sm hover:bg-gray-100 cursor-pointer";
+    editBtn.className = " p-2 border border-gray-300 rounded-lg text-sm hover:bg-gray-100 cursor-pointer";
     editBtn.textContent = "Modifier";
     editBtn.setAttribute("aria-label", "Modifier " + p.name);
     const delBtn = document.createElement("button");
     delBtn.dataset.action = "delete";
     delBtn.dataset.id = p.id;
-    delBtn.className = "flex-1 p-2 border border-red-300 text-red-600 rounded-lg text-sm hover:bg-red-50 cursor-pointer";
+    delBtn.className = "p-2 border border-red-300 text-red-600 rounded-lg text-sm hover:bg-red-50 cursor-pointer";
     delBtn.textContent = "Supprimer";
     delBtn.setAttribute("aria-label", "Supprimer " + p.name);
     actions.appendChild(editBtn);
@@ -123,27 +126,27 @@ export function renderList(plants, total) {
   }
 }
 
-export function showWeatherLoading() {
-  document.getElementById("meteo-loader").classList.remove("hidden");
-  document.getElementById("meteo-error").classList.add("hidden");
-  document.getElementById("meteo-result").textContent = "";
-}
+export function showWeather(state, data) {
+  const box = document.getElementById("meteo-status");
 
-export function showWeatherError(message) {
-  document.getElementById("meteo-loader").classList.add("hidden");
-  document.getElementById("meteo-result").textContent = "";
-  document.getElementById("meteo-error").textContent = message;
-  document.getElementById("meteo-error").classList.remove("hidden");
-}
+  if (state === "loading") {
+    box.className = "mt-3 text-gray-600";
+    box.textContent = "Chargement de la météo...";
+  }
 
-export function showWeatherResult(w) {
-  document.getElementById("meteo-loader").classList.add("hidden");
-  document.getElementById("meteo-error").classList.add("hidden");
-  document.getElementById("meteo-result").textContent =
-    "Ville : " + w.city + (w.country ? " (" + w.country + ")" : "") + "\n" +
-    "Température : " + w.temperature + " °C\n" +
-    "Vent : " + w.wind + " km/h\n" +
-    "Précipitations aujourd'hui : " + w.precipitation + " mm\n" +
-    "Probabilité de pluie : " + w.probability + " %\n" +
-    "Conseil : " + w.advice;
+  if (state === "error") {
+    box.className = "mt-3 text-red-700";
+    box.textContent = data;
+  }
+
+  if (state === "result") {
+    box.className = "mt-3 whitespace-pre-line";
+    box.textContent =
+      "Ville : " + data.city + (data.country ? " (" + data.country + ")" : "") + "\n" +
+      "Température : " + data.temperature + " °C\n" +
+      "Vent : " + data.wind + " km/h\n" +
+      "Précipitations aujourd'hui : " + data.precipitation + " mm\n" +
+      "Probabilité de pluie : " + data.probability + " %\n" +
+      "Conseil : " + data.advice;
+  }
 }

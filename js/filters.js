@@ -1,8 +1,10 @@
-function searchPlants(plants, search){
-    const word = search.trim().toLowerCase();
-    return plants.filter(p => {
-      return p.name.toLowerCase().includes(word) || (p.scientificName||"").toLowerCase().includes(word);});
+function searchPlants(plants,search){
+    return plants.filter((p)=>{
+               return p.name.toLowerCase().trim().includes(search.toLowerCase().trim()) || (p.scientificName||"").toLowerCase().trim().includes(search.toLowerCase().trim())
+    }
+    )
 }
+
 function filterByCategory(plants,category){
     if(category===""){
         return plants;
@@ -12,18 +14,25 @@ function filterByCategory(plants,category){
 }
 
 function sortPlant(plants, value) {
-    if (value === "name-asc") {
-        plants.sort((a, b) => a.name.localeCompare(b.name));
-    } else if (value === "name-desc") {
-        plants.sort((a, b) => b.name.localeCompare(a.name));
-    } else if (value === "price-asc") {
-        plants.sort((a, b) => a.price - b.price);
-    } else if (value === "price-desc") {
-        plants.sort((a, b) => b.price - a.price);
-    } else if (value === "quantity-asc") {
-        plants.sort((a, b) => a.quantity - b.quantity);
-    } else if (value === "quantity-desc") {
-        plants.sort((a, b) => b.quantity - a.quantity);
+    switch (value) {
+        case "name-asc":
+            plants.sort((a, b) => a.name.localeCompare(b.name));
+            break;
+        case "name-desc":
+            plants.sort((a, b) => b.name.localeCompare(a.name));
+            break;
+        case "price-asc":
+            plants.sort((a, b) => a.price - b.price);
+            break;
+        case "price-desc":
+            plants.sort((a, b) => b.price - a.price);
+            break;
+        case "quantity-asc":
+            plants.sort((a, b) => a.quantity - b.quantity);
+            break;
+        case "quantity-desc":
+            plants.sort((a, b) => b.quantity - a.quantity);
+            break;
     }
     return plants;
 }

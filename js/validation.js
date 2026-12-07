@@ -6,7 +6,7 @@ const rules = [
     },
     {
         field: "scientificName",
-        regex: /^$|^[a-zA-Z -]{3,60}$/,
+        regex: /^$|^[a-zA-ZÀ-ÿ' -]{3,60}$/,
         message: "Nom scientifique invalide."
     },
     {
@@ -41,7 +41,7 @@ export function validatePlant(data) {
 
     for (const rule of rules) {
         if (!rule.regex.test(data[rule.field] || "")) {
-            errors[rule.field] = rule.message;
+            errors[rule.field]= rule.message;
         }
     }
 
